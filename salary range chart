@@ -1,0 +1,610 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Dataviz by David Bacci: https://www.linkedin.com/in/davbacci/",
+  "width": 1000,
+  "background": "#F6F0E6",
+  "autosize": "pad",
+  "padding": 25,
+  "title": "",
+  "data": [
+    {
+      "name": "table",
+      "values": [
+        {
+          "ID": "1",
+          "Benchmark": "Market Data",
+          "Min Salary": 50000,
+          "Mid Salary": 70000,
+          "Max Salary": 90000
+        },
+        {
+          "ID": "2",
+          "Benchmark": "Job Profile Peers",
+          "Min Salary": 55000,
+          "Mid Salary": 75000,
+          "Max Salary": 95000
+        },
+        {
+          "ID": "3",
+          "Benchmark": "Management Level Peers",
+          "Min Salary": 60000,
+          "Mid Salary": 80000,
+          "Max Salary": 100000
+        },
+        {
+          "ID": "4",
+          "Benchmark": "New Hires 90 Days",
+          "Min Salary": 52000,
+          "Mid Salary": 68000,
+          "Max Salary": 85000
+        },
+        {
+          "ID": "5",
+          "Benchmark": "New Hires 180 Days",
+          "Min Salary": 53000,
+          "Mid Salary": 69000,
+          "Max Salary": 87000
+        }
+      ],
+      "transform": []
+    }
+  ],
+  "signals": [
+    {
+      "name": "tooltip",
+      "value": {},
+      "on": [
+        {
+          "events": "rect:mouseover",
+          "update": "{'Benchmark': datum.Benchmark, 'Min Salary': format(datum['Min Salary'], '$,.0f'), 'Mid Salary': format(datum['Mid Salary'], '$,.0f'), 'Max Salary': format(datum['Max Salary'], '$,.0f')}"
+        },
+        {
+          "events": "rect:mouseout",
+          "update": "{}"
+        }
+      ]
+    },
+    {
+      "name": "salarySlider",
+      "value": 75000,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 110000,
+        "step": 500,
+        "name": "Salary: "
+      }
+    },
+    {
+      "name": "height",
+      "value": 190
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "linear",
+      "range": "width",
+      "domain": {
+        "data": "table",
+        "fields": [
+          "Min Salary",
+          "Mid Salary",
+          "Max Salary"
+        ]
+      }
+    },
+    {
+      "name": "y",
+      "type": "band",
+      "range": {
+        "step": 32
+      },
+      "domain": {
+        "data": "table",
+        "field": "Benchmark",
+        "sort": {
+          "field": "Mid Salary",
+          "order": "descending"
+        }
+      },
+      "padding": 0.2
+    }
+  ],
+  "legends": [],
+  "axes": [
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "zindex": 0,
+      "domain": false,
+      "labelColor": "grey",
+      "labelFontSize": 11,
+      "labelFont": "Segoe UI",
+      "labelOpacity": 0.8,
+      "grid": false,
+      "tickCount": 8,
+      "tickColor": "#dddddd",
+      "title": "Salary",
+      "titleColor": "#3f444d",
+      "titleFont": "Segoe UI",
+      "titleOpacity": 0.8,
+      "titleFontSize": 13,
+      "titleFontWeight": "normal",
+      "labels": true,
+      "ticks": true,
+      "format": "$.0s"
+    },
+    {
+      "orient": "left",
+      "scale": "y",
+      "zindex": 1,
+      "tickOpacity": 0,
+      "labels": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "name": "number",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": -8
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5
+          },
+          "text": {
+            "field": "ID"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontStyle": {
+            "value": "normal"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "right"
+          },
+          "fill": {
+            "value": "#3f444d"
+          },
+          "opacity": {
+            "value": 0.8
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "name",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 8
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5
+          },
+          "text": {
+            "field": "Benchmark"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontStyle": {
+            "value": "normal"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "#3f444d"
+          },
+          "opacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "salary range",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Min Salary"
+          },
+          "x2": {
+            "scale": "x",
+            "field": "Max Salary"
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark"
+          },
+          "height": {
+            "signal": "bandwidth('y')"
+          },
+          "fill": {
+            "signal": "salarySlider >= datum['Min Salary'] && salarySlider <= datum['Max Salary'] ? '#739AD5' : '#e0e0e0'"
+          },
+          "opacity": {
+            "value": 1
+          }
+        },
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "Min Salary"
+          },
+          "x2": {
+            "scale": "x",
+            "field": "Max Salary"
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark"
+          },
+          "height": {
+            "signal": "bandwidth('y')"
+          },
+          "fill": {
+            "signal": "salarySlider >= datum['Min Salary'] && salarySlider <= datum['Max Salary'] ? '#739AD5' : '#e0e0e0'"
+          },
+          "opacity": {
+            "value": 1
+          },
+          "tooltip": {
+            "signal": "tooltip"
+          }
+        }
+      },
+      "transition": {
+        "duration": 300
+      }
+    },
+    {
+      "type": "rect",
+      "name": "rangeStart",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Min Salary",
+            "offset": 0
+          },
+          "width": {
+            "value": 4
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark"
+          },
+          "height": {
+            "signal": "bandwidth('y')"
+          },
+          "fill": {
+            "value": "#888888"
+          },
+          "opacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "rangeEnd",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Max Salary",
+            "offset": -4
+          },
+          "width": {
+            "value": 4
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark"
+          },
+          "height": {
+            "signal": "bandwidth('y')"
+          },
+          "fill": {
+            "value": "#888888"
+          },
+          "opacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "Min Salary Nbr",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Min Salary",
+            "offset": -3
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5
+          },
+          "text": {
+            "signal": "format(datum['Min Salary'] / 1000, '.0f') + 'k'"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "#3f444d"
+          },
+          "opacity": {
+            "value": 0.9
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "Max Salary Nbr",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Max Salary",
+            "offset": 3
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5
+          },
+          "text": {
+            "signal": "format(datum['Max Salary'] / 1000, '.0f') + 'k'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "#3f444d"
+          },
+          "opacity": {
+            "value": 0.9
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "salarySliderRule",
+      "data": [
+        {}
+      ],
+      "encode": {
+        "enter": {},
+        "update": {
+          "x": {
+            "scale": "x",
+            "signal": "salarySlider"
+          },
+          "x2": {
+            "scale": "x",
+            "signal": "salarySlider"
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "signal": "height"
+          },
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "opacity": {
+            "value": 0.5
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "averageMidLine",
+      "data": [
+        {}
+      ],
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "value": 72400.0
+          },
+          "x2": {
+            "scale": "x",
+            "value": 72400.0
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "signal": "height"
+          },
+          "stroke": {
+            "value": "teal"
+          },
+          "strokeDash": {
+            "value": [
+              2,
+              3
+            ]
+          },
+          "opacity": {
+            "value": 0.6
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "averageMidLabel",
+      "data": [
+        {}
+      ],
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "value": 72400.0,
+            "offset": -4
+          },
+          "y": {
+            "signal": "height-10"
+          },
+          "text": {
+            "value": "Avg Mid Salary"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "align": {
+            "value": "right"
+          },
+          "fill": {
+            "value": "teal"
+          },
+          "opacity": {
+            "value": 0.8
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "midSalaryTick",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "scale": "x",
+            "field": "Mid Salary"
+          },
+          "y": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5,
+            "offset": -4
+          },
+          "y2": {
+            "scale": "y",
+            "field": "Benchmark",
+            "band": 0.5,
+            "offset": 9
+          },
+          "stroke": {
+            "value": "#A9791C"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "opacity": {
+            "value": 1
+          }
+        }
+      },
+      "transition": {
+        "duration": 300
+      }
+    },
+    {
+      "type": "text",
+      "name": "sliderLabel",
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "signal": "salarySlider"
+          },
+          "y": {
+            "value": -5
+          },
+          "text": {
+            "signal": "'$' + format(salarySlider/1000, '.0f') + 'k'"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "bottom"
+          },
+          "fill": {
+            "value": "black"
+          },
+          "fontSize": {
+            "value": 11
+          }
+        }
+      }
+    }
+  ],
+  "config": {}
+}
